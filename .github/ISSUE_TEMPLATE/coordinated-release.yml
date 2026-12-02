@@ -6,7 +6,7 @@ labels: [tracking]
 body:
   - type: markdown
     attributes:
-      value: "Open it in `infrastructure` when the release is proposed. Close it when production is verified."
+      value: "Open it in `infrastructure` when the release is proposed. Close it when production is verified, including its checks in the post-run checks issue."
   - type: textarea
     id: scope
     attributes:
@@ -39,11 +39,13 @@ body:
       label: Deployment and verification checklist
       description: >-
         Per environment and step, copied from the Deployment notes and Post-deploy verification of the shipped PRs.
+        Checks that wait for a pipeline run stay in the open post-run checks issue: list the run as a step and link that issue.
         Tick each box with its evidence (workflow run, `vps-read versions` output).
       placeholder: |
         ### Staging
         - [ ] Deploy pipelines v12.0.0 — evidence:
         - [ ] Verify … (from #…) — evidence:
+        - [ ] Full pipeline run, checks in BehindTheMusicTree/infrastructure#… all ticked or linked to a Bug — evidence:
         ### Production
         - [ ] …
     validations:
