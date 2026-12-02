@@ -1,8 +1,8 @@
-name: Post-run checks
+name: Post-pipeline-run checks
 description: "Open in infrastructure only. Groups every check, from any repository, that waits for a pipeline run."
-title: "Post-run checks: "
+title: "Post-pipeline-run checks: "
 type: Task
-labels: [tracking]
+labels: [post-pipeline-run-checks]
 body:
   - type: markdown
     attributes:
