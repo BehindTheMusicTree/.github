@@ -1,5 +1,5 @@
 name: Coordinated release
-description: Track a release that spans several repositories until production is verified.
+description: "Open in infrastructure only. Tracks a multi-repository release until production is verified."
 type: Task
 labels: [tracking]
 body:
