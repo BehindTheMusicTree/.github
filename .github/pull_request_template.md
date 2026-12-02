@@ -25,4 +25,4 @@
 <!-- Prerequisites before or during deployment: migrations, environment variables, deployment order. Target branch if the repo uses Gitflow. -->
 
 ## Post-deploy verification
-<!-- What to observe after release or deployment, when, and the follow-up issue that tracks it. Otherwise N/A. -->
+<!-- What to observe after release or deployment, when, and the issue that tracks it: the open Post-run checks issue in infrastructure for a check that waits for a pipeline run, a follow-up otherwise. Otherwise N/A. -->
