@@ -1,0 +1,56 @@
+name: Coordinated release
+description: Track a release that spans several repositories until production is verified.
+type: Task
+labels: [tracking]
+body:
+  - type: markdown
+    attributes:
+      value: "Open it in `infrastructure` when the release is proposed. Close it when production is verified."
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: "Approved scope and the outcome the combined release delivers."
+    validations:
+      required: true
+  - type: textarea
+    id: releases
+    attributes:
+      label: Releases in deployment order
+      description: "One line per repository: version, release PR, and the PRs it ships that carry deployment notes."
+      placeholder: |
+        1. the-music-tree-pipelines v12.0.0 — release PR #…; ships #…, #…
+        2. grow-the-music-tree-api v19.0.0 — release PR #…; ships #…
+        3. grow-the-music-tree-frontend v3.23.0 — release PR #…
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility constraints
+      description: "Version requirements between components and what breaks if the order is not followed."
+      placeholder: "The frontend requires API >= 19.0.0; deploy the API first."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Deployment and verification checklist
+      description: >-
+        Per environment and step, copied from the Deployment notes and Post-deploy verification of the shipped PRs.
+        Tick each box with its evidence (workflow run, `vps-read versions` output).
+      placeholder: |
+        ### Staging
+        - [ ] Deploy pipelines v12.0.0 — evidence:
+        - [ ] Verify … (from #…) — evidence:
+        ### Production
+        - [ ] …
+    validations:
+      required: true
+  - type: textarea
+    id: rollback
+    attributes:
+      label: Rollback
+      description: "Rollback order and what does not roll back (migrations, data, rotated secrets)."
+    validations:
+      required: true
