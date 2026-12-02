@@ -2,7 +2,7 @@
 
 ## Open an issue
 
-Search for an existing issue and choose the repository responsible for the outcome. Write the title, body and comments in English. Give the issue a precise title, the context someone needs to act, and an observable closure criterion. A work issue's closure criterion is verifiable when its PR merges, through tests, CI or reviewed data. An observation that needs a release, deployment, publication or later run belongs to a follow-up, or to the tracking parent when it verifies the combined outcome. An issue whose deliverable is the release itself closes on the verified release. Use the bug, feature, tracking or follow-up form when it fits. Choose a blank issue for ordinary tasks.
+Search for an existing issue and choose the repository responsible for the outcome. Write the title, body and comments in English. Give the issue a precise title, the context someone needs to act, and an observable closure criterion. A work issue's closure criterion is verifiable when its PR merges, through tests, CI or reviewed data. An observation that needs a release, deployment, publication or later run belongs to a follow-up, or to the tracking parent when it verifies the combined outcome. An issue whose deliverable is itself a release, deployment or production data operation closes on its verified result. Use the bug, feature, tracking or follow-up form when it fits. Choose a blank issue for ordinary tasks.
 
 One work issue owns an outcome that can be verified and closed in a single decision. File count, repository count, PR count and elapsed days help estimate complexity. Decide whether to split based on which outcomes can be accepted, deferred, assigned or delivered independently.
 
