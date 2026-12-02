@@ -1,0 +1,39 @@
+name: Post-run checks
+description: "Open in infrastructure only. Groups every check, from any repository, that waits for a pipeline run."
+title: "Post-run checks: "
+type: Task
+labels: [tracking]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Keep one open at a time in `infrastructure`. When a PR merges with a Post-deploy verification that needs a pipeline run,
+        copy it here and reference this issue from the PR with `Refs`; the PR and its work issue close normally.
+        Close this issue when every item is ticked, failed with its Bug issue linked, or carried over to the next one.
+  - type: textarea
+    id: runs
+    attributes:
+      label: Target runs
+      description: "Per environment: the first full run expected to include the listed commits, then its run ID and commits once it ran."
+      placeholder: |
+        - Staging: first full run after … — run ID:, pipelines commit:, grow-api version:
+        - Production: run following the coordinated release infrastructure#… — run ID:
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Checks
+      description: >-
+        One section per source PR, grouped by environment. Each item names the data to read (file, endpoint or `vps-read.sh` query) and the expected result.
+        Tick it with the run ID and the evidence. A failed check opens a Bug issue linked on the item.
+      placeholder: |
+        ### Staging
+        #### the-music-tree-pipelines#… — short title
+        - [ ] `5_region_map_report.json` has no … — evidence:
+        #### grow-the-music-tree-api#… — short title
+        - [ ] `GET regions/map/` returns … — evidence:
+        ### Production
+        - [ ] …
+    validations:
+      required: true
