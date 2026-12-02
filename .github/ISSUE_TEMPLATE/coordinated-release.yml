@@ -2,11 +2,11 @@ name: Coordinated release
 description: "Open in infrastructure only. Tracks a multi-repository release until production is verified."
 title: "Coordinated release: "
 type: Task
-labels: [tracking]
+labels: [tracking, coordinated-release]
 body:
   - type: markdown
     attributes:
-      value: "Open it in `infrastructure` when the release is proposed. Close it when production is verified, including this release's checks in the post-run checks issue."
+      value: "Open it in `infrastructure` when the release is proposed. Close it when production is verified, including this release's checks in the post-pipeline-run checks issue."
   - type: textarea
     id: scope
     attributes:
@@ -39,7 +39,7 @@ body:
       label: Deployment and verification checklist
       description: >-
         Per environment and step, copied from the Deployment notes and Post-deploy verification of the shipped PRs.
-        Checks that wait for a pipeline run stay in the open post-run checks issue: list the run as a step and link this release's sections in that issue (re-link them if they are carried over).
+        Checks that wait for a pipeline run stay in the open post-pipeline-run checks issue: list the run as a step and link this release's sections in that issue (re-link them if they are carried over).
         Tick each box with its evidence (workflow run, `vps-read versions` output).
       placeholder: |
         ### Staging
