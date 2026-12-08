@@ -18,11 +18,11 @@ body:
     id: releases
     attributes:
       label: Releases in deployment order
-      description: "One line per repository: version, release PR, and the PRs it ships that carry deployment notes."
+      description: "One line per deployable repository: version, release PR, and the PRs it ships that carry deployment notes. A library (such as app-kit or the-music-tree-genre-kit) publishes independently and is not a step: list the bump PR that adopts it in its consumer's line."
       placeholder: |
         1. the-music-tree-pipelines v12.0.0 — release PR #…; ships #…, #…
         2. grow-the-music-tree-api v19.0.0 — release PR #…; ships #…
-        3. grow-the-music-tree-frontend v3.23.0 — release PR #…
+        3. grow-the-music-tree-frontend v3.23.0 — release PR #…; ships #… (app-kit bump)
     validations:
       required: true
   - type: textarea
